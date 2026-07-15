@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Drone videography services and pricing from Skyline Drone Media — real estate listing films, event and wedding coverage, commercial brand shoots, and construction documentation. Transparent tiers, 48-hour delivery.">
+<title>Services &amp; Pricing | Skyline Drone Media</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0b1220;
+    --ink-2:#111a2e;
+    --ink-3:#182338;
+    --sky:#38bdf8;
+    --sky-deep:#0ea5e9;
+    --amber:#fbbf24;
+    --text:#e6edf7;
+    --muted:#9fb0c8;
+    --line:rgba(159,176,200,.16);
+    --radius:14px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Inter',sans-serif;
+    background:var(--ink);
+    color:var(--text);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{font-family:'Sora',sans-serif;line-height:1.15}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+
+  /* ---------- Header ---------- */
+  .site-header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(11,18,32,.85);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-bar{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;max-width:1140px;margin:0 auto}
+  .brand{display:flex;align-items:center;gap:10px;font-family:'Sora',sans-serif;font-weight:800;font-size:1.15rem;letter-spacing:.02em}
+  .brand svg{flex:none}
+  .brand span em{font-style:normal;color:var(--sky)}
+  .site-nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .site-nav a{
+    padding:8px 14px;border-radius:8px;font-size:.92rem;font-weight:500;color:var(--muted);
+    transition:color .2s,background .2s;
+  }
+  .site-nav a:hover{color:var(--text);background:var(--ink-3)}
+  .site-nav a.active{color:var(--text)}
+  .site-nav a.cta{
+    background:var(--sky);color:var(--ink);font-weight:600;margin-left:6px;
+  }
+  .site-nav a.cta:hover{background:var(--sky-deep);color:var(--ink)}
+
+  /* ---------- Page hero ---------- */
+  .page-hero{
+    position:relative;overflow:hidden;
+    background:
+      radial-gradient(ellipse 80% 60% at 70% 10%, rgba(56,189,248,.18), transparent 60%),
+      radial-gradient(ellipse 60% 50% at 15% 90%, rgba(251,191,36,.08), transparent 60%),
+      linear-gradient(180deg,#0b1220 0%,#0e1730 55%,#0b1220 100%);
+  }
+  .page-hero::before{
+    content:"";position:absolute;inset:0;
+    background-image:
+      linear-gradient(rgba(159,176,200,.05) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(159,176,200,.05) 1px,transparent 1px);
+    background-size:64px 64px;
+    mask-image:radial-gradient(ellipse 70% 70% at 50% 40%,#000 30%,transparent 80%);
+    pointer-events:none;
+  }
+  .page-hero-inner{position:relative;padding:88px 24px 72px;text-align:center;max-width:820px;margin:0 auto}
+  .kicker{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:.8rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--sky);border:1px solid rgba(56,189,248,.35);border-radius:999px;
+    padding:7px 16px;margin-bottom:26px;background:rgba(56,189,248,.08);
+  }
+  .page-hero h1{font-size:clamp(2.1rem,4.8vw,3.3rem);font-weight:800;margin-bottom:20px}
+  .page-hero h1 .glow{color:var(--sky)}
+  .page-hero p.lede{font-size:clamp(1.02rem,1.7vw,1.18rem);color:var(--muted);max-width:620px;margin:0 auto 34px}
+  .btn-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .btn{
+    display:inline-block;padding:15px 32px;border-radius:10px;font-weight:600;font-size:1rem;
+    transition:transform .15s,background .2s,border-color .2s;
+  }
+  .btn:hover{transform:translateY(-2px)}
+  .btn-primary{background:var(--sky);color:var(--ink)}
+  .btn-primary:hover{background:var(--sky-deep)}
+  .btn-ghost{border:1px solid var(--line);color:var(--text);background:rgba(255,255,255,.03)}
+  .btn-ghost:hover{border-color:var(--sky)}
+  .jump-nav{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:44px;padding-top:32px;border-top:1px solid var(--line)}
+  .jump-nav a{
+    font-size:.86rem;font-weight:600;color:var(--muted);border:1px solid var(--line);
+    border-radius:999px;padding:8px 18px;background:rgba(255,255,255,.02);
+    transition:color .2s,border-color .2s;
+  }
+  .jump-nav a:hover{color:var(--sky);border-color:rgba(56,189,248,.5)}
+
+  /* ---------- Sections ---------- */
+  section{padding:88px 0}
+  .section-head{max-width:640px;margin:0 auto 56px;text-align:center}
+  .eyebrow{font-size:.78rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--sky);margin-bottom:12px}
+  .section-head h2{font-size:clamp(1.7rem,3.4vw,2.4rem);font-weight:700;margin-bottom:14px}
+  .section-head p{color:var(--muted)}
+  .alt-band{background:var(--ink-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+  /* ---------- Pricing tiers ---------- */
+  .tier-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:stretch}
+  .tier{
+    background:var(--ink-2);border:1px solid var(--line);border-radius:var(--radius);
+    padding:34px 30px;display:flex;flex-direction:column;position:relative;
+    transition:border-color .2s,transform .2s;
+  }
+  .alt-band .tier{background:var(--ink)}
+  .tier:hover{border-color:rgba(56,189,248,.45);transform:translateY(-4px)}
+  .tier.featured{border-color:rgba(56,189,248,.55);background:linear-gradient(170deg,var(--ink-3),var(--ink-2))}
+  .alt-band .tier.featured{background:linear-gradient(170deg,var(--ink-3),var(--ink))}
+  .tier .badge{
+    position:absolute;top:-13px;left:50%;transform:translateX(-50%);
+    background:var(--sky);color:var(--ink);font-size:.72rem;font-weight:700;
+    letter-spacing:.1em;text-transform:uppercase;border-radius:999px;padding:5px 16px;white-space:nowrap;
+  }
+  .tier h3{font-size:1.2rem;margin-bottom:6px}
+  .tier .tag{font-size:.85rem;color:var(--muted);margin-bottom:20px}
+  .price{font-family:'Sora',sans-serif;font-size:2.2rem;font-weight:800;margin-bottom:4px}
+  .price small{font-size:.9rem;font-weight:400;color:var(--muted);font-family:'Inter',sans-serif}
+  .price-note{font-size:.8rem;color:var(--muted);margin-bottom:22px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+  .tier ul{list-style:none;flex:1;margin-bottom:26px}
+  .tier li{
+    display:flex;gap:11px;align-items:flex-start;margin-bottom:11px;font-size:.92rem;color:var(--text);
+  }
+  .tier li::before{
+    content:"✓";flex:none;width:20px;height:20px;border-radius:50%;
+    background:rgba(56,189,248,.15);color:var(--sky);font-weight:700;font-size:.7rem;
+    display:flex;align-items:center;justify-content:center;margin-top:3px;
+  }
+  .tier .btn{text-align:center}
+
+  /* ---------- Add-ons ---------- */
+  .addon-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;max-width:880px;margin:0 auto}
+  .addon{
+    display:flex;justify-content:space-between;align-items:baseline;gap:20px;
+    background:var(--ink-2);border:1px solid var(--line);border-radius:var(--radius);padding:20px 26px;
+    transition:border-color .2s;
+  }
+  .addon:hover{border-color:rgba(56,189,248,.4)}
+  .addon div b{display:block;font-family:'Sora',sans-serif;font-size:.98rem;margin-bottom:2px}
+  .addon div span{font-size:.85rem;color:var(--muted)}
+  .addon .addon-price{font-family:'Sora',sans-serif;font-weight:700;color:var(--sky);white-space:nowrap;font-size:1rem}
+
+  /* ---------- How it works ---------- */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;counter-reset:step}
+  .step{
+    background:var(--ink);border:1px solid var(--line);border-radius:var(--radius);padding:30px 26px;
+  }
+  .step .num{
+    width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+    background:rgba(56,189,248,.12);color:var(--sky);font-family:'Sora',sans-serif;font-weight:700;
+    font-size:1.05rem;margin-bottom:18px;
+  }
+  .step h3{font-size:1.02rem;margin-bottom:8px}
+  .step p{color:var(--muted);font-size:.9rem}
+
+  /* ---------- FAQ ---------- */
+  .faq-list{max-width:760px;margin:0 auto}
+  .faq-list details{
+    background:var(--ink-2);border:1px solid var(--line);border-radius:var(--radius);
+    margin-bottom:14px;overflow:hidden;
+  }
+  .faq-list summary{
+    cursor:pointer;padding:20px 26px;font-family:'Sora',sans-serif;font-weight:600;font-size:.98rem;
+    list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;
+  }
+  .faq-list summary::-webkit-details-marker{display:none}
+  .faq-list summary::after{content:"+";color:var(--sky);font-size:1.3rem;font-weight:400;flex:none}
+  .faq-list details[open] summary::after{content:"–"}
+  .faq-list details p{padding:0 26px 22px;color:var(--muted);font-size:.93rem}
+
+  /* ---------- CTA band ---------- */
+  .cta-band{
+    background:
+      radial-gradient(ellipse 70% 100% at 50% 0%, rgba(56,189,248,.16), transparent 65%),
+      var(--ink-2);
+    border-top:1px solid var(--line);
+  }
+  .cta-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:880px;margin:0 auto}
+  .cta-card{
+    background:var(--ink);border:1px solid var(--line);border-radius:var(--radius);
+    padding:38px 34px;text-align:center;transition:border-color .2s,transform .2s;
+  }
+  .cta-card:hover{border-color:rgba(56,189,248,.5);transform:translateY(-4px)}
+  .cta-card h3{font-size:1.3rem;margin-bottom:10px}
+  .cta-card p{color:var(--muted);font-size:.94rem;margin-bottom:24px}
+  .contact-line{text-align:center;margin-top:40px;color:var(--muted);font-size:.94rem}
+  .contact-line a{color:var(--sky);font-weight:600}
+  .contact-line a:hover{text-decoration:underline}
+
+  /* ---------- Footer ---------- */
+  .site-footer{border-top:1px solid var(--line);padding:52px 0 36px;background:var(--ink)}
+  .foot-grid{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;margin-bottom:36px}
+  .foot-brand p{color:var(--muted);font-size:.9rem;max-width:300px;margin-top:12px}
+  .foot-nav{display:flex;gap:56px;flex-wrap:wrap}
+  .foot-nav h4{font-size:.8rem;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin-bottom:14px}
+  .foot-nav ul{list-style:none}
+  .foot-nav li{margin-bottom:9px}
+  .foot-nav a{font-size:.92rem;color:var(--text)}
+  .foot-nav a:hover{color:var(--sky)}
+  .foot-bottom{
+    border-top:1px solid var(--line);padding-top:24px;display:flex;justify-content:space-between;
+    gap:12px;flex-wrap:wrap;font-size:.82rem;color:var(--muted);
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:900px){
+    .tier-grid{grid-template-columns:1fr}
+    .tier{max-width:520px;margin:0 auto;width:100%}
+    .steps{grid-template-columns:1fr 1fr}
+    .addon-grid{grid-template-columns:1fr}
+  }
+  @media (max-width:640px){
+    .nav-bar{flex-direction:column;gap:12px}
+    .site-nav{justify-content:center}
+    .page-hero-inner{padding:64px 24px 56px}
+    .steps,.cta-grid{grid-template-columns:1fr}
+    section{padding:64px 0}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="nav-bar">
+    <a class="brand" href="/" aria-label="Skyline Drone Media home">
+      <svg width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+        <circle cx="7" cy="7" r="4.5" stroke="#38bdf8" stroke-width="2"/>
+        <circle cx="23" cy="7" r="4.5" stroke="#38bdf8" stroke-width="2"/>
+        <circle cx="7" cy="23" r="4.5" stroke="#38bdf8" stroke-width="2"/>
+        <circle cx="23" cy="23" r="4.5" stroke="#38bdf8" stroke-width="2"/>
+        <rect x="12" y="12" width="6" height="6" rx="1.5" fill="#e6edf7"/>
+      </svg>
+      <span>Skyline <em>Drone</em> Media</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/">Home</a>
+      <a href="/portfolio">Portfolio</a>
+      <a href="/services" class="active">Services</a>
+      <a href="/contact">Inquire</a>
+      <a href="/booking" class="cta">Book a Shoot</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- Page hero -->
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <span class="kicker">Services &amp; Pricing</span>
+      <h1>Straightforward packages. <span class="glow">Cinematic results.</span></h1>
+      <p class="lede">Every tier below includes flight planning, airspace authorization, insurance, and a color-graded edit — because raw clips aren't a deliverable. Pick the package that fits your project, or ask us to build one that does.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="/booking">Book a Shoot</a>
+        <a class="btn btn-ghost" href="/contact">Ask a Question First</a>
+      </div>
+      <nav class="jump-nav" aria-label="Jump to a service">
+        <a href="#real-estate">Real Estate</a>
+        <a href="#events">Events &amp; Weddings</a>
+        <a href="#commercial">Commercial &amp; Brand</a>
+        <a href="#addons">Add-Ons</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Real Estate -->
+  <section id="real-estate" aria-labelledby="re-heading">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Real Estate &amp; Property</p>
+        <h2 id="re-heading">Listing media that moves properties</h2>
+        <p>Built for agents, brokers, and property managers. All packages are MLS-compliant, delivered in horizontal and vertical formats, and turned around in 48 hours — because your listing goes live this week, not next month.</p>
+      </div>
+      <div class="tier-grid">
+        <article class="tier">
+          <h3>Aerial Essentials</h3>
+          <p class="tag">Photos-first coverage for standard listings</p>
+          <p class="price">$249 <small>/ property</small></p>
+          <p class="price-note">Up to 1 acre · single flight session</p>
+          <ul>
+            <li>15–20 edited aerial photos (front, rear, lot lines)</li>
+            <li>Elevated "eye-level+" exterior angles</li>
+            <li>MLS-ready sizing plus high-res originals</li>
+            <li>48-hour delivery via private gallery</li>
+            <li>Full commercial usage license</li>
+          </ul>
+          <a class="btn btn-ghost" href="/booking">Book Essentials</a>
+        </article>
+        <article class="tier featured">
+          <span class="badge">Most Booked</span>
+          <h3>Listing Film</h3>
+          <p class="tag">The scroll-stopping package for serious listings</p>
+          <p class="price">$449 <small>/ property</small></p>
+          <p class="price-note">Up to 3 acres · one revision round included</p>
+          <ul>
+            <li>60–90 second edited aerial listing film</li>
+            <li>Licensed music, titles, and agent branding</li>
+            <li>20+ edited aerial photos included</li>
+            <li>Vertical cut for Reels, TikTok &amp; Shorts</li>
+            <li>Lot-line and boundary overlay graphics</li>
+            <li>48-hour delivery, rush available</li>
+          </ul>
+          <a class="btn btn-primary" href="/booking">Book Listing Film</a>
+        </article>
+        <article class="tier">
+          <h3>Signature Twilight</h3>
+          <p class="tag">Luxury and waterfront properties that deserve drama</p>
+          <p class="price">$749 <small>/ property</small></p>
+          <p class="price-note">Acreage &amp; estates · two flight sessions</p>
+          <ul>
+            <li>Everything in Listing Film, plus:</li>
+            <li>Dedicated twilight/golden-hour flight</li>
+            <li>2–3 minute extended estate film</li>
+            <li>Interior-to-aerial transition shots (FPV)</li>
+            <li>Neighborhood &amp; amenity flyover segment</li>
+            <li>Priority 24-hour delivery</li>
+          </ul>
+          <a class="btn btn-ghost" href="/booking">Book Twilight</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Events -->
+  <section id="events" class="alt-band" aria-labelledby="ev-heading">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Events &amp; Weddings</p>
+        <h2 id="ev-heading">Coverage your guests won't notice — until they see the film</h2>
+        <p>Quiet aircraft, pre-cleared flight paths, and full coordination with your venue and videographer. We show up early, fly discreetly, and hand you footage no ground camera can match.</p>
+      </div>
+      <div class="tier-grid">
+        <article class="tier">
+          <h3>Highlight Flight</h3>
+          <p class="tag">For festivals, races, grand openings &amp; parties</p>
+          <p class="price">$399 <small>/ event</small></p>
+          <p class="price-note">Up to 2 hours on site</p>
+          <ul>
+            <li>Establishing shots, crowd reveals &amp; venue flyovers</li>
+            <li>60-second edited highlight cut with music</li>
+            <li>10 edited aerial stills for promotion</li>
+            <li>Vertical social edit included</li>
+            <li>Venue &amp; airspace coordination handled by us</li>
+          </ul>
+          <a class="btn btn-ghost" href="/booking">Book Highlight Flight</a>
+        </article>
+        <article class="tier featured">
+          <span class="badge">Couples' Favorite</span>
+          <h3>Wedding Aerials</h3>
+          <p class="tag">Ceremony, venue &amp; golden-hour coverage</p>
+          <p class="price">$649 <small>/ wedding</small></p>
+          <p class="price-note">Up to 4 hours on site · date held with deposit</p>
+          <ul>
+            <li>Venue reveal, ceremony flyover &amp; couples' session</li>
+            <li>Golden-hour aerial portraits of the couple</li>
+            <li>90-second cinematic highlight film</li>
+            <li>All graded aerial clips delivered to your videographer</li>
+            <li>Silent-approach flight plan — no ceremony buzz</li>
+            <li>Free weather-hold rescheduling</li>
+          </ul>
+          <a class="btn btn-primary" href="/booking">Reserve Your Date</a>
+        </article>
+        <article class="tier">
+          <h3>Full-Day Event</h3>
+          <p class="tag">Multi-session coverage for large productions</p>
+          <p class="price">$1,100 <small>/ day</small></p>
+          <p class="price-note">Up to 8 hours · multiple flight windows</p>
+          <ul>
+            <li>Everything in Highlight Flight, plus:</li>
+            <li>Morning, midday &amp; sunset flight sessions</li>
+            <li>2–3 minute recap film plus same-week teaser</li>
+            <li>25+ edited aerial stills</li>
+            <li>Live coordination with your production team</li>
+            <li>Backup aircraft on site</li>
+          </ul>
+          <a class="btn btn-ghost" href="/booking">Book Full Day</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Commercial -->
+  <section id="commercial" aria-labelledby="com-heading">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Commercial, Brand &amp; Construction</p>
+        <h2 id="com-heading">Hero footage for brands. Hard data for builders.</h2>
+        <p>From FPV fly-throughs cut to your brand guidelines, to monthly progress documentation your investors can actually read — this is where the flying gets technical and the deliverables get specific.</p>
+      </div>
+      <div class="tier-grid">
+        <article class="tier">
+          <h3>Brand Spot</h3>
+          <p class="tag">Aerial hero footage for ads, web &amp; social</p>
+          <p class="price">$899 <small>/ project</small></p>
+          <p class="price-note">Half-day shoot · one location</p>
+          <ul>
+            <li>Pre-production shot list built with your team</li>
+            <li>30–60 second color-graded brand spot</li>
+            <li>FPV fly-through or tracking shots as needed</li>
+            <li>Cut to your music, logo &amp; brand guidelines</li>
+            <li>Raw 5.4K 10-bit D-Log files included</li>
+            <li>Two revision rounds</li>
+          </ul>
+          <a class="btn btn-ghost" href="/booking">Book Brand Spot</a>
+        </article>
+        <article class="tier featured">
+          <span class="badge">Best for Builders</span>
+          <h3>Construction Progress</h3>
+          <p class="tag">Recurring documentation for active job sites</p>
+          <p class="price">$349 <small>/ visit</small></p>
+          <p class="price-note">Monthly or biweekly · 3-visit minimum</p>
+          <ul>
+            <li>Consistent repeat flight paths for true comparisons</li>
+            <li>Orthomosaic site map each visit</li>
+            <li>20+ progress photos, GPS &amp; date stamped</li>
+            <li>60-second progress video per milestone</li>
+            <li>Investor-ready PDF summary report</li>
+            <li>COI provided for your GC and site owner</li>
+          </ul>
+          <a class="btn btn-primary" href="/booking">Set Up a Schedule</a>
+        </article>
+        <article class="tier">
+          <h3>Inspection &amp; Survey</h3>
+          <p class="tag">Roofs, towers, land &amp; acreage</p>
+          <p class="price">$299 <small>starting</small></p>
+          <p class="price-note">Priced by structure or acreage — ask for a quote</p>
+          <ul>
+            <li>Roof, facade &amp; tower inspection imagery</li>
+            <li>No scaffolding, lifts, or site downtime</li>
+            <li>Acreage flyovers &amp; boundary documentation</li>
+            <li>High-resolution stills of flagged problem areas</li>
+            <li>Same-day preliminary findings available</li>
+          </ul>
+          <a class="btn btn-ghost" href="/contact">Request a Quote</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Add-ons -->
+  <section id="addons" class="alt-band" aria-labelledby="addons-heading">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">À La Carte</p>
+        <h2 id="addons-heading">Add-ons for any package</h2>
+        <p>Bolt these onto any tier above. If you don't see what you need, mention it in your booking notes and we'll price it.</p>
+      </div>
+      <div class="addon-grid">
+        <div class="addon">
+          <div><b>Rush 24-hour delivery</b><span>Edited deliverables in your inbox next day</span></div>
+          <span class="addon-price">+$99</span>
+        </div>
+        <div class="addon">
+          <div><b>Extra vertical social cuts</b><span>Additional Reels/TikTok edits, per cut</span></div>
+          <span class="addon-price">+$75</span>
+        </div>
+        <div class="addon">
+          <div><b>FPV cinewhoop fly-through</b><span>Indoor-to-outdoor one-take sequence</span></div>
+          <span class="addon-price">+$250</span>
+        </div>
+        <div class="addon">
+          <div><b>Twilight session</b><span>Add a golden-hour or dusk flight to any package</span></div>
+          <span class="addon-price">+$175</span>
+        </div>
+        <div class="addon">
+          <div><b>Voiceover &amp; scripting</b><span>Professional VO recorded and mixed into your edit</span></div>
+          <span class="addon-price">+$150</span>
+        </div>
+        <div class="addon">
+          <div><b>Extended travel</b><span>Beyond our 150-mile radius from Boulder, CO</span></div>
+          <span class="addon-price">$1.25/mi</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section aria-labelledby="process-heading">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">How It Works</p>
+        <h2 id="process-heading">From booking to delivery in four steps</h2>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="num">1</div>
+          <h3>Book &amp; brief</h3>
+          <p>Pick a package and date on the booking page. We'll follow up within one business day to confirm details and build your shot list.</p>
+        </div>
+        <div class="step">
+          <div class="num">2</div>
+          <h3>We clear the sky</h3>
+          <p>Airspace authorization, weather windows, venue permissions, and insurance certificates — all handled before we ever leave the ground.</p>
+        </div>
+        <div class="step">
+          <div class="num">3</div>
+          <h3>Flight day</h3>
+          <p>We arrive early, fly the plan, and adapt on site for the best light. If weather grounds us, you reschedule free — no penalty, ever.</p>
+        </div>
+        <div class="step">
+          <div class="num">4</div>
+          <h3>48-hour delivery</h3>
+          <p>Color-graded edits and photos land in a private gallery within 48 hours, fully licensed for commercial use. Revisions per your tier.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="alt-band" aria-labelledby="faq-heading">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Good Questions</p>
+        <h2 id="faq-heading">Pricing &amp; booking FAQ</h2>
+      </div>
+      <div class="faq-list">
+        <details>
+          <summary>What happens if the weather is bad on my shoot date?</summary>
+          <p>We monitor conditions 72 hours out. If wind, rain, or poor visibility would compromise safety or footage quality, we'll proactively reach out and reschedule at no charge. Deposits are fully refundable on weather holds — we'd rather move the date than deliver a gray, wind-shaken video.</p>
+        </details>
+        <details>
+          <summary>Do prices include editing, or just the flight?</summary>
+          <p>Everything listed on this page includes editing, color grading, licensed music where applicable, and delivery. We don't sell raw-clips-only packages at a discount because unedited footage rarely serves you well — though raw files are included with Brand Spot and available as an add-on elsewhere.</p>
+        </details>
+        <details>
+          <summary>Can you fly near an airport or in a city?</summary>
+          <p>Usually, yes. We hold FAA Part 107 certification and use LAANC to get authorization in controlled airspace, often instantly. Some locations require advance waivers, so if your property sits near an airport, book a week or two ahead and we'll handle the paperwork.</p>
+        </details>
+        <details>
+          <summary>How do deposits and payment work?</summary>
+          <p>A 30% deposit secures your date, with the balance due on delivery. Construction progress schedules are invoiced per visit with net-15 terms. We accept card, ACH, and checks from commercial clients. Weather-hold reschedules never forfeit your deposit.</p>
+        </details>
+        <details>
+          <summary>My project doesn't fit any of these tiers. Now what?</summary>
+          <p>That's what the inquiry form is for. Documentaries, search grids, proposal reveals, multi-property portfolios — roughly a third of our work is custom-scoped. Tell us the goal and the location, and we'll send back a flight plan and a firm quote within one business day.</p>
+        </details>
+        <details>
+          <summary>Who owns the footage after delivery?</summary>
+          <p>You receive a full commercial usage license for all deliverables — use them in listings, ads, social media, and print without restriction. Skyline retains the right to feature select clips in our portfolio unless you request otherwise (common for private residences, always honored).</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-band" aria-labelledby="cta-heading">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Ready When You Are</p>
+        <h2 id="cta-heading">Found your package? Let's put it on the calendar.</h2>
+        <p>Dates in peak season fill two to three weeks out — especially golden-hour and twilight slots. Lock yours in now, or send an inquiry if you're still scoping.</p>
+      </div>
+      <div class="cta-grid">
+        <div class="cta-card">
+          <h3>Book a Shoot</h3>
+          <p>Choose your package and date. A 30% deposit holds your slot, fully refundable if weather grounds us.</p>
+          <a class="btn btn-primary" href="/booking">Open the Calendar</a>
+        </div>
+        <div class="cta-card">
+          <h3>Need a Custom Quote?</h3>
+          <p>Unusual airspace, multi-location project, or something not listed here? We'll scope it and reply within one business day.</p>
+          <a class="btn btn-ghost" href="/contact">Start an Inquiry</a>
+        </div>
+      </div>
+      <p class="contact-line">
+        Prefer to talk it through? Call <a href="tel:+15555550142">(555) 555-0142</a> or email <a href="mailto:fly@skylinedronemedia.com">fly@skylinedronemedia.com</a> — based in Boulder, CO, flying a 150-mile radius.
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="/">
+          <svg width="26" height="26" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+            <circle cx="7" cy="7" r="4.5" stroke="#38bdf8" stroke-width="2"/>
+            <circle cx="23" cy="7" r="4.5" stroke="#38bdf8" stroke-width="2"/>
+            <circle cx="7" cy="23" r="4.5" stroke="#38bdf8" stroke-width="2"/>
+            <circle cx="23" cy="23" r="4.5" stroke="#38bdf8" stroke-width="2"/>
+            <rect x="12" y="12" width="6" height="6" rx="1.5" fill="#e6edf7"/>
+          </svg>
+          <span>Skyline <em>Drone</em> Media</span>
+        </a>
+        <p>Cinematic aerial videography and photography. FAA Part 107 certified, fully insured, and obsessed with the perfect shot.</p>
+      </div>
+      <nav class="foot-nav" aria-label="Footer">
+        <div>
+          <h4>Site</h4>
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/portfolio">Portfolio</a></li>
+            <li><a href="/services">Services</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Work With Us</h4>
+          <ul>
+            <li><a href="/booking">Book a Shoot</a></li>
+            <li><a href="/contact">Inquire</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="tel:+15555550142">(555) 555-0142</a></li>
+            <li><a href="mailto:fly@skylinedronemedia.com">fly@skylinedronemedia.com</a></li>
+            <li><a href="/contact">Boulder, CO</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2025 Skyline Drone Media. All rights reserved.</span>
+      <span>FAA Part 107 Certified · $2M Insured · All flights conducted per 14 CFR Part 107</span>
+    </div>
+  </div>
+</footer>
+
+  <script async src="https://api.tibly.ai/widget/v1.js"></script>
+</body>
+</html>
