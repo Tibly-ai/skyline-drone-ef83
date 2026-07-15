@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Book a drone shoot with Skyline Drone Media. Pick your service, choose a date, and tell us the location — we'll confirm your flight within one business day.">
+<title>Book a Shoot | Skyline Drone Media</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0b1220;
+    --ink-2:#111a2e;
+    --ink-3:#182338;
+    --sky:#38bdf8;
+    --sky-deep:#0ea5e9;
+    --amber:#fbbf24;
+    --text:#e6edf7;
+    --muted:#9fb0c8;
+    --line:rgba(159,176,200,.16);
+    --radius:14px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Inter',sans-serif;
+    background:var(--ink);
+    color:var(--text);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{font-family:'Sora',sans-serif;line-height:1.15}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+
+  /* ---------- Header ---------- */
+  .site-header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(11,18,32,.85);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-bar{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;max-width:1140px;margin:0 auto}
+  .brand{display:flex;align-items:center;gap:10px;font-family:'Sora',sans-serif;font-weight:800;font-size:1.15rem;letter-spacing:.02em}
+  .brand svg{flex:none}
+  .brand span em{font-style:normal;color:var(--sky)}
+  .site-nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .site-nav a{
+    padding:8px 14px;border-radius:8px;font-size:.92rem;font-weight:500;color:var(--muted);
+    transition:color .2s,background .2s;
+  }
+  .site-nav a:hover{color:var(--text);background:var(--ink-3)}
+  .site-nav a.active{color:var(--text)}
+  .site-nav a.cta{
+    background:var(--sky);color:var(--ink);font-weight:600;margin-left:6px;
+  }
+  .site-nav a.cta:hover{background:var(--sky-deep);color:var(--ink)}
+
+  /* ---------- Page hero ---------- */
+  .page-hero{
+    position:relative;overflow:hidden;
+    background:
+      radial-gradient(ellipse 80% 60% at 70% 10%, rgba(56,189,248,.18), transparent 60%),
+      linear-gradient(180deg,#0b1220 0%,#0e1730 60%,#0b1220 100%);
+    border-bottom:1px solid var(--line);
+  }
+  .page-hero::before{
+    content:"";position:absolute;inset:0;
+    background-image:
+      linear-gradient(rgba(159,176,200,.05) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(159,176,200,.05) 1px,transparent 1px);
+    background-size:64px 64px;
+    mask-image:radial-gradient(ellipse 70% 70% at 50% 40%,#000 30%,transparent 80%);
+    pointer-events:none;
+  }
+  .page-hero-inner{position:relative;padding:80px 24px 66px;text-align:center;max-width:780px;margin:0 auto}
+  .kicker{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:.8rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--sky);border:1px solid rgba(56,189,248,.35);border-radius:999px;
+    padding:7px 16px;margin-bottom:24px;background:rgba(56,189,248,.08);
+  }
+  .page-hero h1{font-size:clamp(2rem,4.6vw,3.2rem);font-weight:800;margin-bottom:18px}
+  .page-hero h1 .glow{color:var(--sky)}
+  .page-hero p.lede{font-size:clamp(1rem,1.7vw,1.15rem);color:var(--muted);max-width:600px;margin:0 auto}
+
+  /* ---------- Sections ---------- */
+  section{padding:88px 0}
+  .section-head{max-width:620px;margin:0 auto 56px;text-align:center}
+  .eyebrow{font-size:.78rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--sky);margin-bottom:12px}
+  .section-head h2{font-size:clamp(1.7rem,3.4vw,2.4rem);font-weight:700;margin-bottom:14px}
+  .section-head p{color:var(--muted)}
+
+  /* ---------- Steps strip ---------- */
+  .steps-strip{padding:56px 0;background:var(--ink-2);border-bottom:1px solid var(--line)}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .step{
+    background:var(--ink);border:1px solid var(--line);border-radius:var(--radius);
+    padding:24px 22px;
+  }
+  .step .num{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:32px;height:32px;border-radius:50%;
+    background:rgba(56,189,248,.14);color:var(--sky);
+    font-family:'Sora',sans-serif;font-weight:700;font-size:.9rem;margin-bottom:14px;
+  }
+  .step h3{font-size:1rem;margin-bottom:8px}
+  .step p{color:var(--muted);font-size:.88rem}
+
+  /* ---------- Booking layout ---------- */
+  .booking-grid{display:grid;grid-template-columns:1.6fr .9fr;gap:40px;align-items:start}
+
+  .booking-form{
+    background:var(--ink-2);border:1px solid var(--line);border-radius:var(--radius);
+    padding:40px 36px;
+  }
+  .booking-form fieldset{border:none;margin-bottom:38px}
+  .booking-form fieldset:last-of-type{margin-bottom:30px}
+  .booking-form legend{
+    font-family:'Sora',sans-serif;font-weight:700;font-size:1.1rem;margin-bottom:6px;
+    display:flex;align-items:center;gap:12px;
+  }
+  .legend-num{
+    flex:none;width:28px;height:28px;border-radius:50%;
+    background:rgba(56,189,248,.14);color:var(--sky);
+    display:inline-flex;align-items:center;justify-content:center;
+    font-size:.82rem;font-weight:700;
+  }
+  .field-hint{color:var(--muted);font-size:.88rem;margin-bottom:20px}
+
+  /* Service radio cards */
+  .service-picker{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .service-option input{position:absolute;opacity:0;width:1px;height:1px}
+  .service-option label{
+    display:block;cursor:pointer;
+    background:var(--ink);border:1px solid var(--line);border-radius:12px;
+    padding:18px 18px 16px;height:100%;
+    transition:border-color .2s,background .2s,transform .15s;
+  }
+  .service-option label:hover{border-color:rgba(56,189,248,.45);transform:translateY(-2px)}
+  .service-option input:checked + label{
+    border-color:var(--sky);background:rgba(56,189,248,.08);
+  }
+  .service-option input:focus-visible + label{outline:2px solid var(--sky);outline-offset:2px}
+  .service-option b{font-family:'Sora',sans-serif;font-size:.98rem;display:block;margin-bottom:4px}
+  .service-option span{display:block;font-size:.82rem;color:var(--muted)}
+  .service-option .price{color:var(--sky);font-weight:600;font-size:.82rem;margin-top:8px}
+
+  /* Inputs */
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px}
+  .form-row.single{grid-template-columns:1fr}
+  .field label{display:block;font-size:.86rem;font-weight:600;margin-bottom:7px}
+  .field label small{font-weight:400;color:var(--muted)}
+  .field input,.field select,.field textarea{
+    width:100%;
+    background:var(--ink);border:1px solid var(--line);border-radius:10px;
+    padding:13px 15px;color:var(--text);font-family:'Inter',sans-serif;font-size:.95rem;
+    transition:border-color .2s;
+    appearance:none;
+  }
+  .field select{
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%239fb0c8' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 15px center;
+    padding-right:40px;
+  }
+  .field input::placeholder,.field textarea::placeholder{color:rgba(159,176,200,.55)}
+  .field input:focus,.field select:focus,.field textarea:focus{
+    outline:none;border-color:var(--sky);
+  }
+  .field textarea{resize:vertical;min-height:110px}
+  .field input[type="date"]::-webkit-calendar-picker-indicator{filter:invert(.8)}
+
+  .consent{
+    display:flex;gap:12px;align-items:flex-start;
+    font-size:.86rem;color:var(--muted);margin-bottom:28px;
+  }
+  .consent input{
+    flex:none;width:18px;height:18px;margin-top:3px;accent-color:var(--sky);
+  }
+
+  .btn{
+    display:inline-block;padding:15px 32px;border-radius:10px;font-weight:600;font-size:1rem;
+    transition:transform .15s,background .2s,border-color .2s;
+    border:none;cursor:pointer;font-family:'Inter',sans-serif;
+  }
+  .btn:hover{transform:translateY(-2px)}
+  .btn-primary{background:var(--sky);color:var(--ink)}
+  .btn-primary:hover{background:var(--sky-deep)}
+  .btn-ghost{border:1px solid var(--line);color:var(--text);background:rgba(255,255,255,.03)}
+  .btn-ghost:hover{border-color:var(--sky)}
+  .btn-full{width:100%;text-align:center}
+  .submit-note{margin-top:14px;font-size:.84rem;color:var(--muted);text-align:center}
+
+  /* Sidebar */
+  .side-stack{display:flex;flex-direction:column;gap:24px;position:sticky;top:96px}
+  .side-card{
+    background:linear-gradient(160deg,var(--ink-3),var(--ink-2));
+    border:1px solid var(--line);border-radius:var(--radius);padding:30px 28px;
+  }
+  .side-card h3{font-size:.95rem;color:var(--sky);letter-spacing:.06em;text-transform:uppercase;margin-bottom:18px}
+  .side-card p{color:var(--muted);font-size:.9rem;margin-bottom:14px}
+  .side-card p:last-child{margin-bottom:0}
+  .side-card dl div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line)}
+  .side-card dl div:last-child{border-bottom:none}
+  .side-card dt{color:var(--muted);font-size:.86rem}
+  .side-card dd{font-weight:600;font-size:.86rem;text-align:right}
+  .checks{list-style:none}
+  .checks li{
+    display:flex;gap:12px;align-items:flex-start;margin-bottom:12px;color:var(--text);font-size:.9rem;
+  }
+  .checks li:last-child{margin-bottom:0}
+  .checks li::before{
+    content:"✓";flex:none;width:22px;height:22px;border-radius:50%;
+    background:rgba(56,189,248,.15);color:var(--sky);font-weight:700;font-size:.75rem;
+    display:flex;align-items:center;justify-content:center;margin-top:2px;
+  }
+  .side-contact a{color:var(--sky);font-weight:600}
+  .side-contact a:hover{text-decoration:underline}
+
+  /* ---------- FAQ ---------- */
+  .faq-band{background:var(--ink-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:960px;margin:0 auto}
+  .faq{
+    background:var(--ink);border:1px solid var(--line);border-radius:var(--radius);
+    padding:28px 26px;
+  }
+  .faq h3{font-size:1.02rem;margin-bottom:10px}
+  .faq p{color:var(--muted);font-size:.92rem}
+
+  /* ---------- CTA band ---------- */
+  .cta-band{
+    background:
+      radial-gradient(ellipse 70% 100% at 50% 0%, rgba(56,189,248,.16), transparent 65%),
+      var(--ink);
+  }
+  .contact-line{text-align:center;margin-top:34px;color:var(--muted);font-size:.94rem}
+  .contact-line a{color:var(--sky);font-weight:600}
+  .contact-line a:hover{text-decoration:underline}
+  .btn-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+  /* ---------- Footer ---------- */
+  .site-footer{border-top:1px solid var(--line);padding:52px 0 36px;background:var(--ink)}
+  .foot-grid{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;margin-bottom:36px}
+  .foot-brand p{color:var(--muted);font-size:.9rem;max-width:300px;margin-top:12px}
+  .foot-nav{display:flex;gap:56px;flex-wrap:wrap}
+  .foot-nav h4{font-size:.8rem;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin-bottom:14px}
+  .foot-nav ul{list-style:none}
+  .foot-nav li{margin-bottom:9px}
+  .foot-nav a{font-size:.92rem;color:var(--text)}
+  .foot-nav a:hover{color:var(--sky)}
+  .foot-bottom{
+    border-top:1px solid var(--line);padding-top:24px;display:flex;justify-content:space-between;
+    gap:12px;flex-wrap:wrap;font-size:.82rem;color:var(--muted);
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:900px){
+    .booking-grid{grid-template-columns:1fr}
+    .side-stack{position:static}
+    .steps{grid-template-columns:1fr 1fr}
+    .faq-grid{grid-template-columns:1fr}
+  }
+  @media (max-width:640px){
+    .nav-bar{flex-direction:column;gap:12px}
+    .site-nav{justify-content:center}
+    .page-hero-inner{padding:60px 24px 52px}
+    .steps,.service-picker,.form-row{grid-template-columns:1fr}
+    section{padding:64px 0}
+    .booking-form{padding:30px 22px}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="nav-bar">
+    <a class="brand" href="/" aria-label="Skyline Drone Media home">
+      <svg width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+        <circle cx="7" cy="7" r="4.5" stroke="#38bdf8" stroke-width="2"/>
+        <circle cx="23" cy="7" r="4.5" stroke="#38bdf8" stroke-width="2"/>
+        <circle cx="7" cy="23" r="4.5" stroke="#38bdf8" stroke-width="2"/>
+        <circle cx="23" cy="23" r="4.5" stroke="#38bdf8" stroke-width="2"/>
+        <rect x="12" y="12" width="6" height="6" rx="1.5" fill="#e6edf7"/>
+      </svg>
+      <span>Skyline <em>Drone</em> Media</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/">Home</a>
+      <a href="/portfolio">Portfolio</a>
+      <a href="/services">Services</a>
+      <a href="/contact">Inquire</a>
+      <a href="/booking" class="cta active">Book a Shoot</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- Page hero -->
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <span class="kicker">Booking · Typically Confirmed Within 1 Business Day</span>
+      <h1>Pick a date. <span class="glow">We'll handle the sky.</span></h1>
+      <p class="lede">Choose your service, tell us where and when, and we'll take it from there — airspace checks, flight planning, and weather monitoring included with every booking.</p>
+    </div>
+  </div>
+
+  <!-- How booking works -->
+  <div class="steps-strip">
+    <div class="wrap">
+      <div class="steps">
+        <div class="step">
+          <span class="num">1</span>
+          <h3>Request your date</h3>
+          <p>Fill out the form below with your service, preferred date, and shoot location. It takes about two minutes.</p>
+        </div>
+        <div class="step">
+          <span class="num">2</span>
+          <h3>We check the airspace</h3>
+          <p>We verify flight restrictions at your location and pull LAANC authorization if you're in controlled airspace.</p>
+        </div>
+        <div class="step">
+          <span class="num">3</span>
+          <h3>Confirm &amp; hold your slot</h3>
+          <p>You'll get a confirmation with a flight plan and a 25% deposit link. The deposit is fully refunded if weather grounds us.</p>
+        </div>
+        <div class="step">
+          <span class="num">4</span>
+          <h3>Fly &amp; deliver</h3>
+          <p>We shoot, edit, and color-grade your footage — delivered within 48 hours with full commercial licensing.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Booking form -->
+  <section id="request" aria-labelledby="booking-heading">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Reserve Your Flight</p>
+        <h2 id="booking-heading">Booking request</h2>
+        <p>No payment is taken now. Submitting this form holds your preferred date while we confirm airspace and availability.</p>
+      </div>
+
+      <div class="booking-grid">
+
+        <form class="booking-form" action="/booking" method="post">
+
+          <!-- Step 1: Service -->
+          <fieldset>
+            <legend><span class="legend-num" aria-hidden="true">1</span> Choose your service</legend>
+            <p class="field-hint">Not sure which fits? Pick the closest match — we'll fine-tune the package when we confirm.</p>
+            <div class="service-picker">
+              <div class="service-option">
+                <input type="radio" id="svc-realestate" name="service" value="real-estate" checked>
+                <label for="svc-realestate">
+                  <b>Real Estate &amp; Property</b>
+                  <span>Listing films, twilight exteriors, MLS-ready photo sets</span>
+                  <span class="price">From $395</span>
+                </label>
+              </div>
+              <div class="service-option">
+                <input type="radio" id="svc-events" name="service" value="events-weddings">
+                <label for="svc-events">
+                  <b>Events &amp; Weddings</b>
+                  <span>Ceremony flyovers, venue reveals, crowd establishing shots</span>
+                  <span class="price">From $550</span>
+                </label>
+              </div>
+              <div class="service-option">
+                <input type="radio" id="svc-construction" name="service" value="construction-inspection">
+                <label for="svc-construction">
+                  <b>Construction &amp; Inspection</b>
+                  <span>Progress documentation, mapping, roof &amp; tower inspection</span>
+                  <span class="price">From $450</span>
+                </label>
+              </div>
+              <div class="service-option">
+                <input type="radio" id="svc-brand" name="service" value="brand-commercial">
+                <label for="svc-brand">
+                  <b>Brand &amp; Commercial</b>
+                  <span>FPV fly-throughs, ad footage, social-ready edits</span>
+                  <span class="price">From $750</span>
+                </label>
+              </div>
+              <div class="service-option">
+                <input type="radio" id="svc-land" name="service" value="land-agriculture">
+                <label for="svc-land">
+                  <b>Land &amp; Agriculture</b>
+                  <span>Acreage surveys, boundary flyovers, condition reports</span>
+                  <span class="price">From $425</span>
+                </label>
+              </div>
+              <div class="service-option">
+                <input type="radio" id="svc-custom" name="service" value="custom-mission">
+                <label for="svc-custom">
+                  <b>Custom Mission</b>
+                  <span>Documentary, proposal reveal, or something we haven't flown yet</span>
+                  <span class="price">Quoted per project</span>
+                </label>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- Step 2: Date & time -->
+          <fieldset>
+            <legend><span class="legend-num" aria-hidden="true">2</span> Pick your date</legend>
+            <p class="field-hint">We recommend booking at least one week out. Golden hour and twilight slots fill fastest.</p>
+            <div class="form-row">
+              <div class="field">
+                <label for="date">Preferred date</label>
+                <input type="date" id="date" name="date" required>
+              </div>
+              <div class="field">
+                <label for="time">Preferred time of day</label>
+                <select id="time" name="time" required>
+                  <option value="" selected disabled>Select a window…</option>
+                  <option value="sunrise">Sunrise / early morning</option>
+                  <option value="midday">Midday (10am – 2pm)</option>
+                  <option value="afternoon">Afternoon (2pm – 5pm)</option>
+                  <option value="golden-hour">Golden hour (recommended)</option>
+                  <option value="twilight">Twilight / dusk</option>
+                  <option value="flexible">Flexible — pilot's choice</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="backup-date">Backup date <small>(optional, weather insurance)</small></label>
+                <input type="date" id="backup-date" name="backup_date">
+              </div>
+              <div class="field">
+                <label for="duration">Estimated time on site</label>
+                <select id="duration" name="duration">
+                  <option value="half">Up to 2 hours (standard)</option>
+                  <option value="half-day">Half day (up to 4 hours)</option>
+                  <option value="full-day">Full day</option>
+                  <option value="multi">Multi-day / recurring</option>
+                </select>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- Step 3: Location -->
+          <fieldset>
+            <legend><span class="legend-num" aria-hidden="true">3</span> Tell us the location</legend>
+            <p class="field-hint">An address or pin is ideal, but cross streets or a venue name work too. We fly a 150-mile radius from Boulder, CO — travel beyond that is quoted separately.</p>
+            <div class="form-row single">
+              <div class="field">
+                <label for="location">Shoot address or location</label>
+                <input type="text" id="location" name="location" placeholder="e.g. 1420 Harborview Ln, Longmont, CO — or 'Ridgeline Vineyard, main lawn'" required>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="site-type">Site type</label>
+                <select id="site-type" name="site_type">
+                  <option value="residential">Residential property</option>
+                  <option value="commercial">Commercial property</option>
+                  <option value="venue">Event venue</option>
+                  <option value="construction">Construction site</option>
+                  <option value="land">Open land / acreage</option>
+                  <option value="other">Other / not sure</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="access">Site access</label>
+                <select id="access" name="access">
+                  <option value="open">Open access — just show up</option>
+                  <option value="escort">Someone will meet the pilot</option>
+                  <option value="gate">Gate code / lockbox (details later)</option>
+                  <option value="unknown">Not sure yet</option>
+                </select>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- Step 4: Contact -->
+          <fieldset>
+            <legend><span class="legend-num" aria-hidden="true">4</span> Your details</legend>
+            <p class="field-hint">We'll send your confirmation and flight plan here. No spam — ever.</p>
+            <div class="form-row">
+              <div class="field">
+                <label for="name">Full name</label>
+                <input type="text" id="name" name="name" placeholder="Dana Whitfield" autocomplete="name" required>
+              </div>
+              <div class="field">
+                <label for="company">Company <small>(optional)</small></label>
+                <input type="text" id="company" name="company" placeholder="Whitfield & Co. Realty" autocomplete="organization">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+              </div>
+              <div class="field">
+                <label for="phone">Phone</label>
+                <input type="tel" id="phone" name="phone" placeholder="(555) 555-0100" autocomplete="tel" required>
+              </div>
+            </div>
+            <div class="form-row single">
+              <div class="field">
+                <label for="notes">Anything else we should know? <small>(optional)</small></label>
+                <textarea id="notes" name="notes" placeholder="Must-have shots, deadlines, nearby airports or restrictions you're aware of, how you found us…"></textarea>
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="consent">
+            <input type="checkbox" id="consent" name="consent" required>
+            <label for="consent">I understand this is a booking request, not a confirmed reservation. Skyline Drone Media will verify airspace and availability and reply within one business day. No payment is due until my flight is confirmed.</label>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full">Request This Date</button>
+          <p class="submit-note">25% deposit due at confirmation · Fully refundable if weather grounds the flight</p>
+        </form>
+
+        <!-- Sidebar -->
+        <div class="side-stack">
+          <aside class="side-card" aria-label="Booking essentials">
+            <h3>Booking Essentials</h3>
+            <dl>
+              <div><dt>Deposit</dt><dd>25% at confirmation</dd></div>
+              <div><dt>Weather holds</dt><dd>Free rescheduling</dd></div>
+              <div><dt>Turnaround</dt><dd>48 hours standard</dd></div>
+              <div><dt>Service area</dt><dd>150 mi from Boulder, CO</dd></div>
+              <div><dt>Cancellation</dt><dd>Free up to 72 hrs prior</dd></div>
+              <div><dt>Licensing</dt><dd>Full commercial use</dd></div>
+            </dl>
+          </aside>
+
+          <aside class="side-card" aria-label="What's included">
+            <h3>Every Booking Includes</h3>
+            <ul class="checks">
+              <li>Airspace check and LAANC authorization where required</li>
+              <li>FAA Part 107 pilot with $2M liability coverage</li>
+              <li>5.4K HDR footage, color-graded and edited</li>
+              <li>Insurance certificate for your venue or GC on request</li>
+              <li>Weather monitoring up to the day of flight</li>
+            </ul>
+          </aside>
+
+          <aside class="side-card side-contact" aria-label="Prefer to talk">
+            <h3>Prefer to Talk First?</h3>
+            <p>Tight timeline, tricky airspace, or a project that doesn't fit the form? Call <a href="tel:+15555550142">(555) 555-0142</a> or email <a href="mailto:fly@skylinedronemedia.com">fly@skylinedronemedia.com</a>.</p>
+            <p>Still scoping the project? <a href="/contact">Send an inquiry instead</a> — no date required.</p>
+          </aside>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq-band" aria-labelledby="faq-heading">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Before You Book</p>
+        <h2 id="faq-heading">Common questions</h2>
+      </div>
+      <div class="faq-grid">
+        <article class="faq">
+          <h3>What happens if the weather turns?</h3>
+          <p>We monitor wind, precipitation, and visibility right up to flight time. If conditions aren't safe — or won't produce the shot you're paying for — we move to your backup date or reschedule at no charge. Your deposit is never forfeited to weather.</p>
+        </article>
+        <article class="faq">
+          <h3>My location is near an airport. Can you still fly?</h3>
+          <p>Usually, yes. Most controlled airspace around regional airports allows drone operations with LAANC authorization, which we can typically secure same-day. Flag it in the notes and we'll confirm before your date is locked in.</p>
+        </article>
+        <article class="faq">
+          <h3>How soon should I book?</h3>
+          <p>One week out is comfortable for most shoots. Weddings and twilight real estate slots book 3–4 weeks ahead in peak season. If you're in a pinch, call us — we hold a few rush slots each week.</p>
+        </article>
+        <article class="faq">
+          <h3>Do I need to be on site?</h3>
+          <p>Not necessarily. For real estate, land, and construction shoots, many clients just arrange access and receive the footage 48 hours later. For events and brand work, we recommend a point of contact on site to sign off on key shots.</p>
+        </article>
+        <article class="faq">
+          <h3>What exactly do I receive?</h3>
+          <p>Edited, color-graded video in horizontal and vertical formats, plus high-resolution stills where included in your package. Everything is delivered via a private download link and licensed for full commercial use — yours to keep forever.</p>
+        </article>
+        <article class="faq">
+          <h3>Can I change my package after booking?</h3>
+          <p>Absolutely. Bookings can be upgraded any time before the flight, and downgraded up to 72 hours prior. We'd rather adjust the plan than have you pay for coverage you don't need.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-band" aria-labelledby="cta-heading">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Still Deciding?</p>
+        <h2 id="cta-heading">See what your date could look like</h2>
+        <p>Browse recent shoots to picture the footage, or compare packages before you lock in your flight.</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-ghost" href="/portfolio">View the Portfolio</a>
+        <a class="btn btn-ghost" href="/services">Compare Services</a>
+        <a class="btn btn-primary" href="#request">Back to Booking Form</a>
+      </div>
+      <p class="contact-line">
+        Questions first? Call <a href="tel:+15555550142">(555) 555-0142</a> or email <a href="mailto:fly@skylinedronemedia.com">fly@skylinedronemedia.com</a> — we reply within one business day.
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="/">
+          <svg width="26" height="26" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+            <circle cx="7" cy="7" r="4.5" stroke="#38bdf8" stroke-width="2"/>
+            <circle cx="23" cy="7" r="4.5" stroke="#38bdf8" stroke-width="2"/>
+            <circle cx="7" cy="23" r="4.5" stroke="#38bdf8" stroke-width="2"/>
+            <circle cx="23" cy="23" r="4.5" stroke="#38bdf8" stroke-width="2"/>
+            <rect x="12" y="12" width="6" height="6" rx="1.5" fill="#e6edf7"/>
+          </svg>
+          <span>Skyline <em>Drone</em> Media</span>
+        </a>
+        <p>Cinematic aerial videography and photography. FAA Part 107 certified, fully insured, and obsessed with the perfect shot.</p>
+      </div>
+      <nav class="foot-nav" aria-label="Footer">
+        <div>
+          <h4>Site</h4>
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/portfolio">Portfolio</a></li>
+            <li><a href="/services">Services</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Work With Us</h4>
+          <ul>
+            <li><a href="/booking">Book a Shoot</a></li>
+            <li><a href="/contact">Inquire</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="tel:+15555550142">(555) 555-0142</a></li>
+            <li><a href="mailto:fly@skylinedronemedia.com">fly@skylinedronemedia.com</a></li>
+            <li><a href="/contact">Boulder, CO</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2025 Skyline Drone Media. All rights reserved.</span>
+      <span>FAA Part 107 Certified · $2M Insured · All flights conducted per 14 CFR Part 107</span>
+    </div>
+  </div>
+</footer>
+
+  <script async src="https://api.tibly.ai/widget/v1.js"></script>
+</body>
+</html>
