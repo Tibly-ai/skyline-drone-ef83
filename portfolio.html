@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Aerial video reels and photo highlights from Skyline Drone Media — real estate films, wedding flyovers, construction progress series, FPV brand spots, and land surveys.">
+<title>Portfolio | Skyline Drone Media — Aerial Reels &amp; Photo Highlights</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0b1220;
+    --ink-2:#111a2e;
+    --ink-3:#182338;
+    --sky:#38bdf8;
+    --sky-deep:#0ea5e9;
+    --amber:#fbbf24;
+    --text:#e6edf7;
+    --muted:#9fb0c8;
+    --line:rgba(159,176,200,.16);
+    --radius:14px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Inter',sans-serif;
+    background:var(--ink);
+    color:var(--text);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{font-family:'Sora',sans-serif;line-height:1.15}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+
+  /* ---------- Header ---------- */
+  .site-header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(11,18,32,.85);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-bar{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;max-width:1140px;margin:0 auto}
+  .brand{display:flex;align-items:center;gap:10px;font-family:'Sora',sans-serif;font-weight:800;font-size:1.15rem;letter-spacing:.02em}
+  .brand svg{flex:none}
+  .brand span em{font-style:normal;color:var(--sky)}
+  .site-nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .site-nav a{
+    padding:8px 14px;border-radius:8px;font-size:.92rem;font-weight:500;color:var(--muted);
+    transition:color .2s,background .2s;
+  }
+  .site-nav a:hover{color:var(--text);background:var(--ink-3)}
+  .site-nav a.active{color:var(--text)}
+  .site-nav a.cta{
+    background:var(--sky);color:var(--ink);font-weight:600;margin-left:6px;
+  }
+  .site-nav a.cta:hover{background:var(--sky-deep);color:var(--ink)}
+
+  /* ---------- Page hero ---------- */
+  .page-hero{
+    position:relative;overflow:hidden;
+    background:
+      radial-gradient(ellipse 80% 60% at 70% 10%, rgba(56,189,248,.18), transparent 60%),
+      radial-gradient(ellipse 60% 50% at 15% 90%, rgba(251,191,36,.08), transparent 60%),
+      linear-gradient(180deg,#0b1220 0%,#0e1730 55%,#0b1220 100%);
+  }
+  .page-hero::before{
+    content:"";position:absolute;inset:0;
+    background-image:
+      linear-gradient(rgba(159,176,200,.05) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(159,176,200,.05) 1px,transparent 1px);
+    background-size:64px 64px;
+    mask-image:radial-gradient(ellipse 70% 70% at 50% 40%,#000 30%,transparent 80%);
+    pointer-events:none;
+  }
+  .page-hero-inner{position:relative;padding:88px 24px 72px;text-align:center;max-width:820px;margin:0 auto}
+  .kicker{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:.8rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--sky);border:1px solid rgba(56,189,248,.35);border-radius:999px;
+    padding:7px 16px;margin-bottom:26px;background:rgba(56,189,248,.08);
+  }
+  .page-hero h1{font-size:clamp(2.1rem,5vw,3.4rem);font-weight:800;margin-bottom:20px}
+  .page-hero h1 .glow{color:var(--sky)}
+  .page-hero p.lede{font-size:clamp(1.02rem,1.7vw,1.2rem);color:var(--muted);max-width:620px;margin:0 auto}
+  .cat-jump{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:36px}
+  .cat-jump a{
+    padding:9px 18px;border:1px solid var(--line);border-radius:999px;font-size:.88rem;
+    font-weight:500;color:var(--muted);background:rgba(255,255,255,.03);
+    transition:border-color .2s,color .2s,transform .15s;
+  }
+  .cat-jump a:hover{border-color:var(--sky);color:var(--text);transform:translateY(-2px)}
+
+  /* ---------- Buttons ---------- */
+  .btn{
+    display:inline-block;padding:15px 32px;border-radius:10px;font-weight:600;font-size:1rem;
+    transition:transform .15s,background .2s,border-color .2s;
+  }
+  .btn:hover{transform:translateY(-2px)}
+  .btn-primary{background:var(--sky);color:var(--ink)}
+  .btn-primary:hover{background:var(--sky-deep)}
+  .btn-ghost{border:1px solid var(--line);color:var(--text);background:rgba(255,255,255,.03)}
+  .btn-ghost:hover{border-color:var(--sky)}
+
+  /* ---------- Sections ---------- */
+  section{padding:80px 0}
+  .section-head{max-width:640px;margin:0 auto 52px;text-align:center}
+  .eyebrow{font-size:.78rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--sky);margin-bottom:12px}
+  .section-head h2{font-size:clamp(1.7rem,3.4vw,2.4rem);font-weight:700;margin-bottom:14px}
+  .section-head p{color:var(--muted)}
+
+  /* ---------- Featured reel ---------- */
+  .feature-reel{
+    position:relative;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);
+    min-height:420px;display:flex;align-items:flex-end;
+    background:
+      radial-gradient(ellipse 60% 80% at 75% 20%, rgba(56,189,248,.25), transparent 65%),
+      linear-gradient(160deg,#1e3a5f 0%,#0f2340 55%,#0b1220 100%);
+  }
+  .feature-reel::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,transparent 35%,rgba(11,18,32,.9) 100%);
+  }
+  .play-badge{
+    position:absolute;top:50%;left:50%;transform:translate(-50%,-60%);z-index:2;
+    width:84px;height:84px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    background:rgba(56,189,248,.15);border:1px solid rgba(56,189,248,.5);
+    backdrop-filter:blur(4px);transition:transform .2s,background .2s;
+  }
+  .feature-reel:hover .play-badge{transform:translate(-50%,-60%) scale(1.08);background:rgba(56,189,248,.28)}
+  .feature-meta{position:relative;z-index:2;padding:34px 36px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;width:100%;flex-wrap:wrap}
+  .feature-meta h3{font-size:clamp(1.3rem,2.6vw,1.8rem);margin-bottom:6px}
+  .feature-meta p{color:var(--muted);font-size:.95rem;max-width:520px}
+  .runtime{
+    flex:none;font-family:'Sora',sans-serif;font-weight:600;font-size:.85rem;color:var(--sky);
+    border:1px solid rgba(56,189,248,.4);border-radius:8px;padding:8px 14px;background:rgba(11,18,32,.6);
+  }
+
+  /* ---------- Project rows ---------- */
+  .band{background:var(--ink-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .projects{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .project{
+    background:var(--ink-2);border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;display:flex;flex-direction:column;transition:border-color .2s,transform .2s;
+  }
+  .band .project{background:var(--ink)}
+  .project:hover{border-color:rgba(56,189,248,.5);transform:translateY(-4px)}
+  .thumb{
+    position:relative;height:190px;display:flex;align-items:center;justify-content:center;
+  }
+  .thumb::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,transparent 50%,rgba(11,18,32,.7) 100%);
+  }
+  .thumb .mini-play{
+    position:relative;z-index:2;width:52px;height:52px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    background:rgba(11,18,32,.55);border:1px solid rgba(56,189,248,.5);
+    transition:transform .2s,background .2s;
+  }
+  .project:hover .mini-play{transform:scale(1.1);background:rgba(56,189,248,.25)}
+  .thumb .clip-tag{
+    position:absolute;top:14px;right:14px;z-index:2;font-size:.72rem;font-weight:600;
+    letter-spacing:.08em;text-transform:uppercase;color:var(--sky);
+    background:rgba(11,18,32,.7);border:1px solid rgba(56,189,248,.35);
+    border-radius:6px;padding:4px 10px;
+  }
+  .g1{background:linear-gradient(160deg,#1e3a5f 0%,#0f2340 60%,#0b1220 100%)}
+  .g2{background:linear-gradient(160deg,#3b2f1e 0%,#241c10 60%,#0b1220 100%)}
+  .g3{background:linear-gradient(160deg,#173b3b 0%,#0e2626 60%,#0b1220 100%)}
+  .g4{background:linear-gradient(160deg,#2c1e3f 0%,#1a1228 60%,#0b1220 100%)}
+  .g5{background:linear-gradient(160deg,#1e2f4f 0%,#121d33 60%,#0b1220 100%)}
+  .g6{background:linear-gradient(160deg,#3f2430 0%,#26141d 60%,#0b1220 100%)}
+  .project-body{padding:24px 24px 26px;flex:1;display:flex;flex-direction:column}
+  .project-body h3{font-size:1.08rem;margin-bottom:8px}
+  .project-body p{color:var(--muted);font-size:.92rem;flex:1;margin-bottom:16px}
+  .spec-row{display:flex;gap:8px;flex-wrap:wrap}
+  .spec{
+    font-size:.75rem;font-weight:600;color:var(--muted);
+    border:1px solid var(--line);border-radius:6px;padding:3px 10px;background:rgba(255,255,255,.02);
+  }
+
+  /* ---------- Photo highlights ---------- */
+  .photo-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:180px;gap:14px}
+  .shot{
+    position:relative;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);
+    display:flex;align-items:flex-end;padding:16px;transition:transform .2s,border-color .2s;
+  }
+  .shot:hover{transform:scale(1.02);border-color:rgba(56,189,248,.5)}
+  .shot::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,transparent 45%,rgba(11,18,32,.85) 100%);
+  }
+  .shot .cap{position:relative;z-index:2}
+  .shot .cap b{font-family:'Sora',sans-serif;font-size:.9rem;display:block}
+  .shot .cap span{font-size:.75rem;color:var(--muted)}
+  .shot.wide{grid-column:span 2}
+  .shot.tall{grid-row:span 2}
+
+  /* ---------- Stats strip ---------- */
+  .strip{
+    display:flex;justify-content:center;gap:48px;flex-wrap:wrap;
+    padding:36px 0 0;margin-top:56px;border-top:1px solid var(--line);
+  }
+  .stat b{display:block;font-family:'Sora',sans-serif;font-size:1.7rem;color:var(--text)}
+  .stat span{font-size:.85rem;color:var(--muted)}
+
+  /* ---------- Quote ---------- */
+  .single-quote{
+    max-width:760px;margin:0 auto;text-align:center;
+    background:var(--ink-2);border:1px solid var(--line);border-radius:var(--radius);
+    padding:44px 40px;
+  }
+  .single-quote .stars{color:var(--amber);letter-spacing:3px;font-size:1rem;margin-bottom:18px}
+  .single-quote p{font-size:1.1rem;margin-bottom:20px}
+  .single-quote footer b{font-size:.95rem;display:block}
+  .single-quote footer span{font-size:.84rem;color:var(--muted)}
+
+  /* ---------- CTA band ---------- */
+  .cta-band{
+    background:
+      radial-gradient(ellipse 70% 100% at 50% 0%, rgba(56,189,248,.16), transparent 65%),
+      var(--ink-2);
+    border-top:1px solid var(--line);
+  }
+  .btn-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .contact-line{text-align:center;margin-top:40px;color:var(--muted);font-size:.94rem}
+  .contact-line a{color:var(--sky);font-weight:600}
+  .contact-line a:hover{text-decoration:underline}
+
+  /* ---------- Footer ---------- */
+  .site-footer{border-top:1px solid var(--line);padding:52px 0 36px;background:var(--ink)}
+  .foot-grid{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;margin-bottom:36px}
+  .foot-brand p{color:var(--muted);font-size:.9rem;max-width:300px;margin-top:12px}
+  .foot-nav{display:flex;gap:56px;flex-wrap:wrap}
+  .foot-nav h4{font-size:.8rem;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin-bottom:14px}
+  .foot-nav ul{list-style:none}
+  .foot-nav li{margin-bottom:9px}
+  .foot-nav a{font-size:.92rem;color:var(--text)}
+  .foot-nav a:hover{color:var(--sky)}
+  .foot-bottom{
+    border-top:1px solid var(--line);padding-top:24px;display:flex;justify-content:space-between;
+    gap:12px;flex-wrap:wrap;font-size:.82rem;color:var(--muted);
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:900px){
+    .projects{grid-template-columns:1fr 1fr}
+    .photo-grid{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (max-width:640px){
+    .nav-bar{flex-direction:column;gap:12px}
+    .site-nav{justify-content:center}
+    .page-hero-inner{padding:70px 24px 56px}
+    .projects{grid-template-columns:1fr}
+    .photo-grid{grid-template-columns:1fr;grid-auto-rows:200px}
+    .shot.wide{grid-column:span 1}
+    .shot.tall{grid-row:span 1}
+    .feature-reel{min-height:340px}
+    .strip{gap:28px}
+    section{padding:60px 0}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="nav-bar">
+    <a class="brand" href="/" aria-label="Skyline Drone Media home">
+      <svg width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+        <circle cx="7" cy="7" r="4.5" stroke="#38bdf8" stroke-width="2"/>
+        <circle cx="23" cy="7" r="4.5" stroke="#38bdf8" stroke-width="2"/>
+        <circle cx="7" cy="23" r="4.5" stroke="#38bdf8" stroke-width="2"/>
+        <circle cx="23" cy="23" r="4.5" stroke="#38bdf8" stroke-width="2"/>
+        <rect x="12" y="12" width="6" height="6" rx="1.5" fill="#e6edf7"/>
+      </svg>
+      <span>Skyline <em>Drone</em> Media</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/">Home</a>
+      <a href="/portfolio" class="active">Portfolio</a>
+      <a href="/services">Services</a>
+      <a href="/contact">Inquire</a>
+      <a href="/booking" class="cta">Book a Shoot</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- Page hero -->
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <span class="kicker">The Flight Log</span>
+      <h1>Every project, <span class="glow">from above.</span></h1>
+      <p class="lede">A season-by-season look at the work: listing films, wedding flyovers, construction time-lapses, FPV brand spots, and the stills that came home with them.</p>
+      <nav class="cat-jump" aria-label="Jump to portfolio category">
+        <a href="#reels">Video Reels</a>
+        <a href="#real-estate">Real Estate</a>
+        <a href="#events">Events</a>
+        <a href="#commercial">Commercial &amp; Industrial</a>
+        <a href="#stills">Photo Highlights</a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Featured reel -->
+  <section id="reels" aria-labelledby="reels-heading">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Start Here</p>
+        <h2 id="reels-heading">The 2025 showreel</h2>
+        <p>Ninety seconds of favorite frames from this year's missions — every clip flown, edited, and graded in-house.</p>
+      </div>
+      <a class="feature-reel" href="/contact" aria-label="Request the full 2025 showreel">
+        <div class="play-badge" aria-hidden="true">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="#e6edf7"><path d="M8 5.5v13l11-6.5z"/></svg>
+        </div>
+        <div class="feature-meta">
+          <div>
+            <h3>Skyline Showreel — Vol. IV</h3>
+            <p>Twilight estates, ridge-line vineyards, FPV warehouse fly-throughs, and a 240-acre ranch at first light. Request a private screening link and we'll send it within the hour.</p>
+          </div>
+          <span class="runtime">▶ 1:32 · 5.4K HDR</span>
+        </div>
+      </a>
+      <div class="strip">
+        <div class="stat"><b>350+</b><span>Flights completed</span></div>
+        <div class="stat"><b>62</b><span>Client films delivered in 2025</span></div>
+        <div class="stat"><b>14 mo</b><span>Longest progress series</span></div>
+        <div class="stat"><b>0</b><span>Incidents, ever</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Real estate -->
+  <section id="real-estate" class="band" aria-labelledby="re-heading">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Real Estate &amp; Property</p>
+        <h2 id="re-heading">Listing films that move listings</h2>
+        <p>Approach shots, twilight exteriors, and lot-line overlays — delivered MLS-ready in horizontal and vertical cuts.</p>
+      </div>
+      <div class="projects">
+        <article class="project">
+          <div class="thumb g1">
+            <span class="clip-tag">Listing Film</span>
+            <div class="mini-play" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="#e6edf7"><path d="M8 5.5v13l11-6.5z"/></svg></div>
+          </div>
+          <div class="project-body">
+            <h3>Harborview Estate</h3>
+            <p>A lakefront twilight film with a slow reveal over the water and interior gimbal walkthrough. The listing drew three offers in its first weekend on market.</p>
+            <div class="spec-row"><span class="spec">Twilight</span><span class="spec">2:10 film</span><span class="spec">+ 24 stills</span></div>
+          </div>
+        </article>
+        <article class="project">
+          <div class="thumb g5">
+            <span class="clip-tag">Listing Film</span>
+            <div class="mini-play" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="#e6edf7"><path d="M8 5.5v13l11-6.5z"/></svg></div>
+          </div>
+          <div class="project-body">
+            <h3>Aspen Hollow Cabin</h3>
+            <p>A mountain retreat shot at first snow — rising crane move through the pines into a full property orbit, cut to a vertical reel for the agent's social channels.</p>
+            <div class="spec-row"><span class="spec">Winter shoot</span><span class="spec">1:20 film</span><span class="spec">Vertical cut</span></div>
+          </div>
+        </article>
+        <article class="project">
+          <div class="thumb g3">
+            <span class="clip-tag">Land Survey</span>
+            <div class="mini-play" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="#e6edf7"><path d="M8 5.5v13l11-6.5z"/></svg></div>
+          </div>
+          <div class="project-body">
+            <h3>Cedar Creek Ranch</h3>
+            <p>240 acres documented at first light: boundary flyover with lot-line overlays, creek-following tracking shots, and a stitched orthomosaic map for the buyer's packet.</p>
+            <div class="spec-row"><span class="spec">240 acres</span><span class="spec">3:40 flyover</span><span class="spec">Ortho map</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Events -->
+  <section id="events" aria-labelledby="events-heading">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Events &amp; Weddings</p>
+        <h2 id="events-heading">The moments, from a better vantage</h2>
+        <p>Quiet aircraft, careful timing, and full coordination with your ground videographer — so the drone is never the story.</p>
+      </div>
+      <div class="projects">
+        <article class="project">
+          <div class="thumb g2">
+            <span class="clip-tag">Wedding</span>
+            <div class="mini-play" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="#e6edf7"><path d="M8 5.5v13l11-6.5z"/></svg></div>
+          </div>
+          <div class="project-body">
+            <h3>Ridgeline Vineyard Wedding</h3>
+            <p>A golden-hour reveal over the vines timed to the couple's first look, plus a ceremony-wide establishing shot flown from a noise-safe standoff distance.</p>
+            <div class="spec-row"><span class="spec">Golden hour</span><span class="spec">Ceremony + reception</span></div>
+          </div>
+        </article>
+        <article class="project">
+          <div class="thumb g6">
+            <span class="clip-tag">Festival</span>
+            <div class="mini-play" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="#e6edf7"><path d="M8 5.5v13l11-6.5z"/></svg></div>
+          </div>
+          <div class="project-body">
+            <h3>Flatirons Harvest Festival</h3>
+            <p>Two-day event coverage with crowd reveals, vendor-row tracking shots, and a closing-night lantern release — flown under an approved crowd-standoff plan.</p>
+            <div class="spec-row"><span class="spec">2-day coverage</span><span class="spec">Recap film</span></div>
+          </div>
+        </article>
+        <article class="project">
+          <div class="thumb g4">
+            <span class="clip-tag">Sports</span>
+            <div class="mini-play" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="#e6edf7"><path d="M8 5.5v13l11-6.5z"/></svg></div>
+          </div>
+          <div class="project-body">
+            <h3>Boulder Reservoir Regatta</h3>
+            <p>Chase footage of the start line and mark roundings, cut into a same-day highlight reel that the club posted before the awards ceremony ended.</p>
+            <div class="spec-row"><span class="spec">Same-day edit</span><span class="spec">60fps chase</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Commercial & industrial -->
+  <section id="commercial" class="band" aria-labelledby="comm-heading">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Commercial &amp; Industrial</p>
+        <h2 id="comm-heading">Brand spots, builds, and inspections</h2>
+        <p>From FPV fly-throughs cut to brand guidelines to fourteen months of tower progress — documented on schedule, every time.</p>
+      </div>
+      <div class="projects">
+        <article class="project">
+          <div class="thumb g4">
+            <span class="clip-tag">FPV Brand Spot</span>
+            <div class="mini-play" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="#e6edf7"><path d="M8 5.5v13l11-6.5z"/></svg></div>
+          </div>
+          <div class="project-body">
+            <h3>Northline Outfitters</h3>
+            <p>A single-take FPV cinewhoop run through the flagship store — out the loading dock, over the roof, and down to the storefront sign. Graded to brand color, cut to licensed music.</p>
+            <div class="spec-row"><span class="spec">FPV one-take</span><span class="spec">:45 spot</span><span class="spec">Full license</span></div>
+          </div>
+        </article>
+        <article class="project">
+          <div class="thumb g3">
+            <span class="clip-tag">Progress Series</span>
+            <div class="mini-play" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="#e6edf7"><path d="M8 5.5v13l11-6.5z"/></svg></div>
+          </div>
+          <div class="project-body">
+            <h3>Meridian Tower Build</h3>
+            <p>Fourteen monthly flights from identical GPS waypoints, compiled into a foundation-to-topping-out time-lapse plus orthomosaic maps for the engineering team.</p>
+            <div class="spec-row"><span class="spec">14 months</span><span class="spec">Time-lapse</span><span class="spec">Mapping</span></div>
+          </div>
+        </article>
+        <article class="project">
+          <div class="thumb g1">
+            <span class="clip-tag">Inspection</span>
+            <div class="mini-play" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="#e6edf7"><path d="M8 5.5v13l11-6.5z"/></svg></div>
+          </div>
+          <div class="project-body">
+            <h3>Front Range Solar Array</h3>
+            <p>A 40-acre panel-field inspection flight with annotated stills flagging twelve panels for maintenance — no lifts, no downtime, one afternoon of flying.</p>
+            <div class="spec-row"><span class="spec">40 acres</span><span class="spec">Annotated report</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Photo highlights -->
+  <section id="stills" aria-labelledby="stills-heading">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Photo Highlights</p>
+        <h2 id="stills-heading">Stills from the same sky</h2>
+        <p>Every video shoot comes home with high-resolution stills. A few frames we keep coming back to.</p>
+      </div>
+      <div class="photo-grid">
+        <div class="shot wide g1"><div class="cap"><b>Harborview at dusk</b><span>Twilight exterior · 20MP HDR</span></div></div>
+        <div class="shot tall g2"><div class="cap"><b>Vineyard rows, October</b><span>Top-down · Ridgeline Vineyard</span></div></div>
+        <div class="shot g3"><div class="cap"><b>Creek bend, first light</b><span>Cedar Creek Ranch</span></div></div>
+        <div class="shot g5"><div class="cap"><b>Topping-out day</b><span>Meridian Tower, month 14</span></div></div>
+        <div class="shot g6"><div class="cap"><b>Lantern release</b><span>Flatirons Harvest Festival</span></div></div>
+        <div class="shot wide g4"><div class="cap"><b>Regatta start line</b><span>Boulder Reservoir · 1/1000s pan</span></div></div>
+        <div class="shot g5"><div class="cap"><b>Panel field grid</b><span>Front Range Solar Array</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonial -->
+  <section aria-labelledby="pf-quote-heading">
+    <div class="wrap">
+      <h2 id="pf-quote-heading" class="section-head" style="margin-bottom:36px"><span class="eyebrow" style="display:block">From the Clients Behind the Frames</span>Work that speaks — but they said it anyway</h2>
+      <blockquote class="single-quote">
+        <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+        <p>"We hired three drone operators before Skyline, and the difference is the edit. Marcus doesn't hand you a memory card — he hands you a finished film that looks like it cost five times what it did."</p>
+        <footer><b>Caleb Nguyen</b><span>Marketing Director, Northline Outfitters</span></footer>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-band" aria-labelledby="pf-cta-heading">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Your Project Next</p>
+        <h2 id="pf-cta-heading">Like what you see up there?</h2>
+        <p>The next frame in this portfolio could be your listing, your event, or your build. Grab a date, or tell us what you're planning and we'll send relevant samples from the archive.</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="/booking">Book a Shoot</a>
+        <a class="btn btn-ghost" href="/contact">Request Sample Footage</a>
+      </div>
+      <p class="contact-line">
+        Want the full-resolution showreel link? Call <a href="tel:+15555550142">(555) 555-0142</a> or email <a href="mailto:fly@skylinedronemedia.com">fly@skylinedronemedia.com</a> — we'll send it within the hour.
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="/">
+          <svg width="26" height="26" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+            <circle cx="7" cy="7" r="4.5" stroke="#38bdf8" stroke-width="2"/>
+            <circle cx="23" cy="7" r="4.5" stroke="#38bdf8" stroke-width="2"/>
+            <circle cx="7" cy="23" r="4.5" stroke="#38bdf8" stroke-width="2"/>
+            <circle cx="23" cy="23" r="4.5" stroke="#38bdf8" stroke-width="2"/>
+            <rect x="12" y="12" width="6" height="6" rx="1.5" fill="#e6edf7"/>
+          </svg>
+          <span>Skyline <em>Drone</em> Media</span>
+        </a>
+        <p>Cinematic aerial videography and photography. FAA Part 107 certified, fully insured, and obsessed with the perfect shot.</p>
+      </div>
+      <nav class="foot-nav" aria-label="Footer">
+        <div>
+          <h4>Site</h4>
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/portfolio">Portfolio</a></li>
+            <li><a href="/services">Services</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Work With Us</h4>
+          <ul>
+            <li><a href="/booking">Book a Shoot</a></li>
+            <li><a href="/contact">Inquire</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="tel:+15555550142">(555) 555-0142</a></li>
+            <li><a href="mailto:fly@skylinedronemedia.com">fly@skylinedronemedia.com</a></li>
+            <li><a href="/contact">Boulder, CO</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2025 Skyline Drone Media. All rights reserved.</span>
+      <span>FAA Part 107 Certified · $2M Insured · All flights conducted per 14 CFR Part 107</span>
+    </div>
+  </div>
+</footer>
+
+  <script async src="https://api.tibly.ai/widget/v1.js"></script>
+</body>
+</html>
